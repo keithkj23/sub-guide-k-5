@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sub Guide — Elementary K-5</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F0E8;
+  --surface: #FFFFFF;
+  --surface-hover: #FAFAF7;
+  --ink: #1E1B18;
+  --ink-soft: #7A756E;
+  --ink-muted: #B0AAA2;
+  --border: rgba(30,27,24,.07);
+  --accent: #C8451B;
+  --accent-light: #FDF0EB;
+  --teal: #1B7A6A;
+  --teal-bg: #E8F5F1;
+  --indigo: #4B50A0;
+  --indigo-bg: #EDEDF6;
+  --plum: #7A3F82;
+  --plum-bg: #F4EAF6;
+  --amber: #A06B10;
+  --amber-bg: #FFF6E0;
+  --red: #B83535;
+  --red-bg: #FCE8E8;
+  --blue: #2E60A8;
+  --blue-bg: #E8F0FA;
+  --green: #2E7D4F;
+  --green-bg: #E6F5EC;
+  --rose: #B04A6A;
+  --rose-bg: #FCEDF2;
+  --sidebar-w: 280px;
+  --radius: 12px;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-body: 'Newsreader', Georgia, serif;
+  --shadow: 0 1px 4px rgba(30,27,24,.06);
+  --shadow-md: 0 4px 20px rgba(30,27,24,.08);
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── LAYOUT ── */
+.app { display: flex; min-height: 100vh; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: fixed; top: 0; left: 0; bottom: 0;
+  display: flex; flex-direction: column;
+  z-index: 200;
+  transition: transform .3s cubic-bezier(.4,0,.2,1);
+}
+.sidebar-header {
+  padding: 24px 22px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-logo {
+  display: flex; align-items: center; gap: 12px;
+}
+.sidebar-logo-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--accent); color: #fff;
+  display: grid; place-items: center; font-size: 18px;
+  flex-shrink: 0;
+}
+.sidebar-logo h1 {
+  font-family: var(--font-display);
+  font-size: 1.1rem; font-weight: 800;
+  line-height: 1.2;
+}
+.sidebar-logo span {
+  font-family: var(--font-display);
+  font-size: .72rem; font-weight: 500;
+  color: var(--ink-soft); display: block; margin-top: 1px;
+}
+
+.sidebar-search {
+  padding: 14px 18px 8px;
+}
+.sidebar-search input {
+  width: 100%; padding: 9px 14px 9px 36px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px; font-family: var(--font-display);
+  font-size: .82rem; background: var(--bg);
+  outline: none; transition: all .2s;
+}
+.sidebar-search input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+.sidebar-search { position: relative; }
+.sidebar-search::before {
+  content: '🔍'; position: absolute;
+  left: 30px; top: 23px; font-size: 13px;
+  pointer-events: none;
+}
+
+.sidebar-nav {
+  flex: 1; overflow-y: auto; padding: 8px 12px 24px;
+}
+.nav-label {
+  font-family: var(--font-display);
+  font-size: .65rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--ink-muted); padding: 14px 10px 6px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 11px;
+  padding: 10px 12px; border-radius: 9px;
+  cursor: pointer; transition: all .15s;
+  border: none; background: none; width: 100%;
+  text-align: left; font-family: var(--font-display);
+  font-size: .85rem; font-weight: 500;
+  color: var(--ink-soft);
+}
+.nav-item:hover { background: var(--bg); color: var(--ink); }
+.nav-item.active {
+  background: var(--accent-light);
+  color: var(--accent); font-weight: 700;
+}
+.nav-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── MAIN ── */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1; min-height: 100vh;
+  padding: 0;
+}
+
+/* ── MODULE PANEL ── */
+.module {
+  display: none;
+  animation: moduleIn .35s ease-out;
+}
+.module.active { display: block; }
+
+@keyframes moduleIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.module-header {
+  padding: 40px 48px 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.module-header-inner {
+  display: flex; align-items: center; gap: 16px;
+}
+.module-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: grid; place-items: center; font-size: 24px;
+  flex-shrink: 0;
+}
+.module-title {
+  font-family: var(--font-display);
+  font-weight: 800; font-size: 1.6rem;
+  line-height: 1.2;
+}
+.module-subtitle {
+  font-family: var(--font-display);
+  font-size: .88rem; font-weight: 400;
+  color: var(--ink-soft); margin-top: 3px;
+}
+
+.module-body { padding: 32px 48px 64px; max-width: 860px; }
+
+/* ── WELCOME MODULE ── */
+.welcome-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px; margin-top: 28px;
+}
+.welcome-card {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 20px; border: 1px solid var(--border);
+  cursor: pointer; transition: all .2s;
+}
+.welcome-card:hover {
+  box-shadow: var(--shadow-md); transform: translateY(-2px);
+}
+.wc-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: grid; place-items: center; font-size: 18px;
+  margin-bottom: 12px;
+}
+.wc-title { font-family: var(--font-display); font-weight: 700; font-size: .92rem; margin-bottom: 4px; }
+.wc-desc { font-size: .82rem; color: var(--ink-soft); line-height: 1.6; }
+
+.book-section { margin-top: 36px; }
+.book-section h3 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: .95rem; margin-bottom: 14px; color: var(--ink-soft);
+}
+.book-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.book-pill {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 18px; flex: 1; min-width: 200px;
+}
+.book-pill h4 { font-family: var(--font-display); font-size: .82rem; font-weight: 700; }
+.book-pill p { font-size: .78rem; color: var(--ink-soft); margin-top: 2px; }
+
+/* ── ACCORDION (inside modules) ── */
+.m-accordion { display: flex; flex-direction: column; gap: 10px; }
+.m-acc-item {
+  background: var(--surface); border-radius: var(--radius);
+  border: 1px solid var(--border); overflow: hidden;
+  transition: box-shadow .2s;
+}
+.m-acc-item:hover { box-shadow: var(--shadow); }
+.m-acc-trigger {
+  width: 100%; text-align: left; background: none; border: none;
+  cursor: pointer; display: flex; align-items: center; gap: 12px;
+  padding: 16px 20px; font-family: var(--font-display);
+  font-size: .9rem; font-weight: 600; color: var(--ink);
+  transition: background .15s;
+}
+.m-acc-trigger:hover { background: var(--surface-hover); }
+.m-acc-trigger .dot {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+}
+.m-acc-trigger .chev {
+  margin-left: auto; font-size: 12px; color: var(--ink-muted);
+  transition: transform .25s;
+}
+.m-acc-item.open .m-acc-trigger .chev { transform: rotate(180deg); }
+.m-acc-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height .3s ease;
+}
+.m-acc-item.open .m-acc-body { max-height: 3000px; }
+.m-acc-content {
+  padding: 0 20px 20px 42px;
+  font-size: .88rem; line-height: 1.8; color: var(--ink-soft);
+}
+.m-acc-content p { margin-bottom: 10px; }
+.m-acc-content ul { padding-left: 20px; margin-bottom: 10px; }
+.m-acc-content li { margin-bottom: 5px; }
+.m-acc-content strong { color: var(--ink); }
+
+.tip {
+  background: #FFF8E1; border-left: 3px solid #E6A817;
+  padding: 12px 16px; border-radius: 0 8px 8px 0;
+  margin: 10px 0; font-size: .84rem;
+}
+.tip strong { color: #B8860B; }
+.warn {
+  background: var(--red-bg); border-left: 3px solid var(--red);
+  padding: 12px 16px; border-radius: 0 8px 8px 0;
+  margin: 10px 0; font-size: .84rem;
+}
+.warn strong { color: var(--red); }
+
+/* ── SCENARIO CARDS ── */
+.scenarios { display: flex; flex-direction: column; gap: 10px; }
+.sc-card {
+  background: var(--surface); border-radius: var(--radius);
+  border: 1px solid var(--border); overflow: hidden;
+  cursor: pointer; transition: box-shadow .2s;
+}
+.sc-card:hover { box-shadow: var(--shadow); }
+.sc-header {
+  padding: 16px 20px; display: flex; align-items: center; gap: 12px;
+}
+.sc-icon2 {
+  width: 36px; height: 36px; border-radius: 9px;
+  display: grid; place-items: center; font-size: 16px; flex-shrink: 0;
+}
+.sc-label { font-family: var(--font-display); font-weight: 700; font-size: .88rem; }
+.sc-meta { font-size: .72rem; color: var(--ink-muted); font-family: var(--font-display); }
+.sc-body {
+  max-height: 0; overflow: hidden; transition: max-height .3s ease;
+}
+.sc-card.open .sc-body { max-height: 1500px; }
+.sc-inner {
+  padding: 0 20px 20px 68px;
+  font-size: .86rem; line-height: 1.8; color: var(--ink-soft);
+}
+.sc-step { display: flex; gap: 10px; margin-bottom: 8px; }
+.sc-num {
+  width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center; font-size: .68rem;
+  font-weight: 700; flex-shrink: 0; margin-top: 3px;
+}
+
+/* ── CALLBACK CARDS ── */
+.cb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.cb-card {
+  background: var(--surface); border-radius: 10px; padding: 16px 18px;
+  border: 1px solid var(--border); transition: all .15s;
+}
+.cb-card:hover { box-shadow: var(--shadow); }
+.cb-t { font-family: var(--font-display); font-weight: 700; color: var(--rose); font-size: .84rem; }
+.cb-s { font-family: var(--font-display); font-weight: 600; color: var(--ink); font-size: .84rem; margin-top: 2px; }
+.cb-n { font-size: .76rem; color: var(--ink-muted); margin-top: 5px; line-height: 1.5; }
+
+/* ── CHECKLIST ── */
+.m-checklist { margin-top: 24px; }
+.m-check {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+  cursor: pointer; user-select: none;
+}
+.m-check:last-child { border-bottom: none; }
+.m-box {
+  width: 20px; height: 20px; border-radius: 5px;
+  border: 2px solid var(--ink-muted); flex-shrink: 0;
+  display: grid; place-items: center; transition: all .2s;
+  margin-top: 2px; font-size: 11px; color: transparent;
+}
+.m-check.done .m-box { background: var(--teal); border-color: var(--teal); color: #fff; }
+.m-check.done .m-lbl { text-decoration: line-through; color: var(--ink-muted); }
+.m-lbl { font-size: .88rem; }
+
+/* ── MOBILE ── */
+.mobile-bar {
+  display: none; position: fixed; top: 0; left: 0; right: 0;
+  height: 56px; background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  z-index: 300; align-items: center; padding: 0 16px;
+}
+.mobile-bar h2 { font-family: var(--font-display); font-size: .95rem; font-weight: 800; flex: 1; }
+.hamburger {
+  background: none; border: none; cursor: pointer;
+  width: 36px; height: 36px; display: grid; place-items: center;
+  font-size: 20px;
+}
+.overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.3); z-index: 190;
+}
+.overlay.show { display: block; }
+
+@media (max-width: 768px) {
+  .mobile-bar { display: flex; }
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; padding-top: 56px; }
+  .module-header { padding: 28px 20px 24px; }
+  .module-body { padding: 20px 20px 48px; }
+  .welcome-grid { grid-template-columns: 1fr 1fr; }
+  .cb-grid { grid-template-columns: 1fr; }
+  .book-row { flex-direction: column; }
+}
+@media (max-width: 480px) {
+  .welcome-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE BAR -->
+<div class="mobile-bar">
+  <button class="hamburger" onclick="toggleSidebar()">☰</button>
+  <h2>Sub Guide</h2>
+</div>
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<div class="app">
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">📖</div>
+      <div>
+        <h1>Sub Guide</h1>
+        <span>Elementary K–5</span>
+      </div>
+    </div>
+  </div>
+  <div class="sidebar-search">
+    <input type="text" placeholder="Search guide..." oninput="searchGuide(this.value)">
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-label">Overview</div>
+    <button class="nav-item active" onclick="showModule('welcome', this)">
+      <div class="nav-dot" style="background:var(--accent);"></div> Welcome
+    </button>
+
+    <div class="nav-label">Modules</div>
+    <button class="nav-item" onclick="showModule('policies', this)">
+      <div class="nav-dot" style="background:var(--teal);"></div> Policies &amp; Procedures
+    </button>
+    <button class="nav-item" onclick="showModule('lessonplans', this)">
+      <div class="nav-dot" style="background:var(--indigo);"></div> How to Read Lesson Plans
+    </button>
+    <button class="nav-item" onclick="showModule('behavior', this)">
+      <div class="nav-dot" style="background:var(--plum);"></div> Behavior Management
+    </button>
+    <button class="nav-item" onclick="showModule('discipline', this)">
+      <div class="nav-dot" style="background:var(--amber);"></div> Discipline with Dignity
+    </button>
+    <button class="nav-item" onclick="showModule('emergency', this)">
+      <div class="nav-dot" style="background:var(--red);"></div> Emergency Protocols
+    </button>
+    <button class="nav-item" onclick="showModule('classroom', this)">
+      <div class="nav-dot" style="background:var(--blue);"></div> Classroom Management
+    </button>
+    <button class="nav-item" onclick="showModule('bestpractices', this)">
+      <div class="nav-dot" style="background:var(--green);"></div> Best Practices
+    </button>
+    <button class="nav-item" onclick="showModule('callbacks', this)">
+      <div class="nav-dot" style="background:var(--rose);"></div> Positive Callbacks
+    </button>
+
+    <div class="nav-label">Reference</div>
+    <button class="nav-item" onclick="showModule('sources', this)">
+      <div class="nav-dot" style="background:var(--ink-muted);"></div> Sources &amp; Citations
+    </button>
+  </nav>
+</aside>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<main class="main">
+
+<!-- ─── WELCOME ─── -->
+<div class="module active" id="mod-welcome">
+  <div class="module-header">
+    <div class="module-header-inner">
+      <div class="module-icon" style="background:var(--accent-light);color:var(--accent);">📖</div>
+      <div>
+        <div class="module-title">Welcome to the Sub Guide</div>
+        <div class="module-subtitle">Everything you need to walk into any K–5 classroom with confidence.</div>
+      </div>
+    </div>
+  </div>
+  <div class="module-body">
+    <p style="font-size:.95rem;color:var(--ink-soft);margin-bottom:8px;">Select a module from the menu to get started, or jump straight into a topic below.</p>
+
+    <div class="welcome-grid">
+      <div class="welcome-card" onclick="showModule('policies',document.querySelectorAll('.nav-item')[1])">
+        <div class="wc-icon" style="background:var(--teal-bg);color:var(--teal);">📋</div>
+        <div class="wc-title">Policies &amp; Procedures</div>
+        <div class="wc-desc">Arrival, attendance, dismissal, confidentiality, and setting clear expectations.</div>
+      </div>
+      <div class="welcome-card" onclick="showModule('lessonplans',document.querySelectorAll('.nav-item')[2])">
+        <div class="wc-icon" style="background:var(--indigo-bg);color:var(--indigo);">📄</div>
+        <div class="wc-title">How to Read Lesson Plans</div>
+        <div class="wc-desc">Find plans, decode abbreviations, and handle incomplete or missing instructions.</div>
+      </div>
+      <div class="welcome-card" onclick="showModule('behavior',document.querySelectorAll('.nav-item')[3])">
+        <div class="wc-icon" style="background:var(--plum-bg);color:var(--plum);">🧠</div>
+        <div class="wc-title">Behavior Management</div>
+        <div class="wc-desc">Step-by-step responses for defiance, crying, fighting, tattling, and more.</div>
+      </div>
+      <div class="welcome-card" onclick="showModule('discipline',document.querySelectorAll('.nav-item')[4])">
+        <div class="wc-icon" style="background:var(--amber-bg);color:var(--amber);">⚖️</div>
+        <div class="wc-title">Discipline with Dignity</div>
+        <div class="wc-desc">Maintain respect and build relationships — even in moments of misbehavior.</div>
+      </div>
+      <div class="welcome-card" onclick="showModule('emergency',document.querySelectorAll('.nav-item')[5])">
+        <div class="wc-icon" style="background:var(--red-bg);color:var(--red);">🚨</div>
+        <div class="wc-title">Emergency Protocols</div>
+        <div class="wc-desc">Fire, lockdown, tornado, medical emergencies, and mandated reporting.</div>
+      </div>
+      <div class="welcome-card" onclick="showModule('classroom',document.querySelectorAll('.nav-item')[6])">
+        <div class="wc-icon" style="background:var(--blue-bg);color:var(--blue);">🎯</div>
+        <div class="wc-title">Classroom Management</div>
+        <div class="wc-desc">First 10 minutes, reinforcement, transitions, filler activities, and feedback.</div>
+      </div>
+      <div class="welcome-card" onclick="showModule('bestpractices',document.querySelectorAll('.nav-item')[7])">
+        <div class="wc-icon" style="background:var(--green-bg);color:var(--green);">🌟</div>
+        <div class="wc-title">Best Practices</div>
+        <div class="wc-desc">Maximize learning, build rapport, honor accommodations, and grow professionally.</div>
+      </div>
+      <div class="welcome-card" onclick="showModule('callbacks',document.querySelectorAll('.nav-item')[8])">
+        <div class="wc-icon" style="background:var(--rose-bg);color:var(--rose);">📢</div>
+        <div class="wc-title">Positive Callbacks</div>
+        <div class="wc-desc">16 ready-to-use call-and-response attention getters for every grade level.</div>
+      </div>
+    </div>
+
+    <div class="book-section">
+      <h3>📚 Recommended Reading</h3>
+      <div class="book-row">
+        <div class="book-pill">
+          <h4>Welcome to Substitute Teaching!</h4>
+          <p>Fisher, Frey, Hansen &amp; Barbee — Corwin</p>
+        </div>
+        <div class="book-pill">
+          <h4>Substitute Teaching Survival Guide K–5</h4>
+          <p>John Dellinger — Jossey-Bass</p>
+        </div>
+        <div class="book-pill">
+          <h4>Discipline with Dignity (4th Ed.)</h4>
+          <p>Curwin, Mendler &amp; Mendler — ASCD</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── POLICIES ─── -->
+<div class="module" id="mod-policies">
+  <div class="module-header">
+    <div class="module-header-inner">
+      <div class="module-icon" style="background:var(--teal-bg);color:var(--teal);">📋</div>
+      <div>
+        <div class="module-title">Policies &amp; Procedures</div>
+        <div class="module-subtitle">What's expected from the moment you arrive to the moment you leave.</div>
+      </div>
+    </div>
+  </div>
+  <div class="module-body">
+    <div class="m-accordion">
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--teal);"></span>Arrival &amp; Sign-In<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <p><strong>Arrive at least 20–30 minutes before the first bell.</strong></p>
+          <ul>
+            <li>Check in at the <strong>main office</strong> and sign the substitute log.</li>
+            <li>Obtain a visitor/substitute badge and wear it visibly at all times.</li>
+            <li>Pick up keys, attendance rosters, and the <strong>emergency folder</strong>.</li>
+            <li>Confirm <strong>your room number</strong>, daily schedule, and duty assignments.</li>
+          </ul>
+          <div class="tip"><strong>💡 Tip:</strong> Introduce yourself to a neighboring teacher — they're your lifeline for questions about routines.</div>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--teal);"></span>Attendance &amp; Record Keeping<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <p><strong>Take attendance at the start of each period or block.</strong> This is a legal and safety responsibility.</p>
+          <ul>
+            <li>Use the class roster or digital system (ask for login info if needed).</li>
+            <li>Mark students absent or tardy accurately.</li>
+            <li>Do <strong>not</strong> allow students to leave without a hall pass.</li>
+            <li>Leave a detailed end-of-day note covering attendance, behavior, work completed, and concerns.</li>
+          </ul>
+          <div class="tip"><strong>💡 Tip:</strong> Write your sub report throughout the day — it's easier than recalling everything at dismissal.</div>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--teal);"></span>Dismissal &amp; End-of-Day<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li>Review the <strong>dismissal list</strong>: bus riders, car riders, walkers, after-school programs.</li>
+            <li>Never release a student to an unknown adult. If in doubt, call the office.</li>
+            <li>Tidy the classroom: chairs up, boards cleared, materials stored.</li>
+            <li>Return keys, badge, and borrowed materials. Sign out.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--teal);"></span>Confidentiality &amp; Professionalism<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li><strong>FERPA compliance:</strong> Never share student information with unauthorized parties.</li>
+            <li>Don't discuss students by name in public spaces or on social media.</li>
+            <li>Dress professionally. Limit cell phone use to emergencies.</li>
+            <li>Follow the school's technology policies.</li>
+          </ul>
+          <div class="warn"><strong>⚠️ Important:</strong> Photos or videos of students are strictly prohibited unless authorized by administration.</div>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--teal);"></span>Establishing Clear Expectations<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li>Write <strong>3 simple rules</strong> on the board: Be respectful, Follow directions, Try your best.</li>
+            <li>State expectations positively — "Walk in the hallway" not "Don't run."</li>
+            <li>Ask if the teacher has posted rules and reference those for consistency.</li>
+            <li>Explain consequences briefly and <strong>follow through consistently</strong>.</li>
+          </ul>
+          <div class="tip"><strong>💡 Tip:</strong> Ask students: "What does your teacher usually expect?" This builds buy-in.</div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── LESSON PLANS ─── -->
+<div class="module" id="mod-lessonplans">
+  <div class="module-header">
+    <div class="module-header-inner">
+      <div class="module-icon" style="background:var(--indigo-bg);color:var(--indigo);">📄</div>
+      <div>
+        <div class="module-title">How to Read Lesson Plans</div>
+        <div class="module-subtitle">Decoding a teacher's plan so you can deliver instruction with confidence.</div>
+      </div>
+    </div>
+  </div>
+  <div class="module-body">
+    <div class="m-accordion">
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--indigo);"></span>Where to Find the Plans<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li><strong>Teacher's desk</strong> — look for a folder labeled "Sub Plans."</li>
+            <li><strong>Main office</strong> — some schools collect plans centrally.</li>
+            <li><strong>Email or digital platform</strong> — Google Classroom, Planbook, or school LMS.</li>
+            <li><strong>Neighboring teacher</strong> — grade-level partners often have backup copies.</li>
+          </ul>
+          <div class="warn"><strong>⚠️ No plans?</strong> Contact the office immediately. Use your emergency sub kit while you wait.</div>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--indigo);"></span>Anatomy of a Lesson Plan<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li><strong>Objective / Standard:</strong> The learning goal. This tells you what to focus on.</li>
+            <li><strong>Materials:</strong> Textbooks, worksheets, tech. Locate these before the lesson.</li>
+            <li><strong>Procedure / Sequence:</strong> Step-by-step delivery instructions — your roadmap.</li>
+            <li><strong>Guided Practice:</strong> Students work with your support. Circulate and check understanding.</li>
+            <li><strong>Independent Practice:</strong> Students work alone. Monitor and assist.</li>
+            <li><strong>Assessment / Closure:</strong> Wrap-up — exit ticket, review, or discussion.</li>
+          </ul>
+          <div class="tip"><strong>💡 Tip:</strong> Read the entire plan before the bell. Highlight key transitions so you don't lose your place.</div>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--indigo);"></span>Common Abbreviations Decoded<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li><strong>IW / IP</strong> — Independent Work / Practice</li>
+            <li><strong>GP</strong> — Guided Practice</li>
+            <li><strong>HW</strong> — Homework</li>
+            <li><strong>EA</strong> — Enrichment Activity (early finishers)</li>
+            <li><strong>ELL / ESL</strong> — English Language Learner</li>
+            <li><strong>IEP</strong> — Individualized Education Program</li>
+            <li><strong>504</strong> — Accommodation plan</li>
+            <li><strong>RTI</strong> — Response to Intervention</li>
+            <li><strong>SSR / DEAR</strong> — Sustained Silent Reading / Drop Everything and Read</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--indigo);"></span>When Plans Are Unclear or Incomplete<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li><strong>Ask a neighboring teacher</strong> — they likely know the routine.</li>
+            <li><strong>Ask the students.</strong> "What do you usually do after morning meeting?"</li>
+            <li><strong>Follow the posted schedule</strong> and keep students engaged.</li>
+            <li><strong>Use backup activities</strong> for unclear subject blocks.</li>
+            <li><strong>Note it in your report</strong> so the teacher can improve plans next time.</li>
+          </ul>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── BEHAVIOR ─── -->
+<div class="module" id="mod-behavior">
+  <div class="module-header">
+    <div class="module-header-inner">
+      <div class="module-icon" style="background:var(--plum-bg);color:var(--plum);">🧠</div>
+      <div>
+        <div class="module-title">Behavior Management</div>
+        <div class="module-subtitle">Step-by-step responses for common and challenging behaviors.</div>
+      </div>
+    </div>
+  </div>
+  <div class="module-body">
+    <p style="font-size:.9rem;color:var(--ink-soft);margin-bottom:20px;">Click any scenario to expand its response plan.</p>
+    <div class="scenarios">
+
+      <div class="sc-card" onclick="toggleSc(this)">
+        <div class="sc-header"><div class="sc-icon2" style="background:var(--plum-bg);color:var(--plum);">😤</div><div><div class="sc-label">Defiant or Refusing Student</div><div class="sc-meta">Common in K–5</div></div></div>
+        <div class="sc-body"><div class="sc-inner">
+          <div class="sc-step"><div class="sc-num" style="background:var(--plum-bg);color:var(--plum);">1</div><div><strong>Stay calm and neutral.</strong> Avoid power struggles. Lower your voice.</div></div>
+          <div class="sc-step"><div class="sc-num" style="background:var(--plum-bg);color:var(--plum);">2</div><div><strong>Offer limited choices:</strong> "Start with the first problem or the last one?"</div></div>
+          <div class="sc-step"><div class="sc-num" style="background:var(--plum-bg);color:var(--plum);">3</div><div><strong>Walk away briefly.</strong> Return in 1–2 minutes to check in privately.</div></div>
+          <div class="sc-step"><div class="sc-num" style="background:var(--plum-bg);color:var(--plum);">4</div><div><strong>If it continues,</strong> document it and contact the office.</div></div>
+          <div class="tip"><strong>💡 </strong> Defiance is often rooted in anxiety — a new adult in the room is unsettling.</div>
+        </div></div>
+      </div>
+
+      <div class="sc-card" onclick="toggleSc(this)">
+        <div class="sc-header"><div class="sc-icon2" style="background:var(--plum-bg);color:var(--plum);">😢</div><div><div class="sc-label">Crying or Emotionally Upset Student</div><div class="sc-meta">Common in K–2</div></div></div>
+        <div class="sc-body"><div class="sc-inner">
+          <div class="sc-step"><div class="sc-num" style="background:var(--plum-bg);color:var(--plum);">1</div><div><strong>Acknowledge:</strong> "I can see you're upset. That's okay."</div></div>
+          <div class="sc-step"><div class="sc-num" style="background:var(--plum-bg);color:var(--plum);">2</div><div><strong>Offer a quiet space</strong> — reading corner, calm-down spot.</div></div>
+          <div class="sc-step"><div class="sc-num" style="background:var(--plum-bg);color:var(--plum);">3</div><div><strong>Simple comfort:</strong> water, deep breaths together, or drawing.</div></div>
+          <div class="sc-step"><div class="sc-num" style="background:var(--plum-bg);color:var(--plum);">4</div><div><strong>If inconsolable,</strong> contact the office or counselor.</div></div>
+        </div></div>
+      </div>
+
+      <div class="sc-card" onclick="toggleSc(this)">
+        <div class="sc-header"><div class="sc-icon2" style="background:var(--plum-bg);color:var(--plum);">🗣️</div><div><div class="sc-label">Excessive Talking &amp; Off-Task</div><div class="sc-meta">Common in 2–5</div></div></div>
+        <div class="sc-body"><div class="sc-inner">
+          <div class="sc-step"><div class="sc-num" style="background:var(--plum-bg);color:var(--plum);">1</div><div><strong>Non-verbal signal first:</strong> lights, hand raise, or callback.</div></div>
+          <div class="sc-step"><div class="sc-num" style="background:var(--plum-bg);color:var(--plum);">2</div><div><strong>Praise on-task students:</strong> "I love how Table 3 is focused."</div></div>
+          <div class="sc-step"><div class="sc-num" style="background:var(--plum-bg);color:var(--plum);">3</div><div><strong>Proximity:</strong> Stand near off-task students.</div></div>
+          <div class="sc-step"><div class="sc-num" style="background:var(--plum-bg);color:var(--plum);">4</div><div><strong>Set a visible timer</strong> — time boundaries help focus.</div></div>
+        </div></div>
+      </div>
+
+      <div class="sc-card" onclick="toggleSc(this)">
+        <div class="sc-header"><div class="sc-icon2" style="background:var(--red-bg);color:var(--red);">⚡</div><div><div class="sc-label">Physical Aggression / Fighting</div><div class="sc-meta">All grades</div></div></div>
+        <div class="sc-body"><div class="sc-inner">
+          <div class="sc-step"><div class="sc-num" style="background:var(--red-bg);color:var(--red);">1</div><div><strong>Safety first.</strong> Move other students away.</div></div>
+          <div class="sc-step"><div class="sc-num" style="background:var(--red-bg);color:var(--red);">2</div><div><strong>Firm, calm voice:</strong> "Stop. Everyone freeze."</div></div>
+          <div class="sc-step"><div class="sc-num" style="background:var(--red-bg);color:var(--red);">3</div><div><strong>Do NOT physically intervene.</strong> Call the office or send for help.</div></div>
+          <div class="sc-step"><div class="sc-num" style="background:var(--red-bg);color:var(--red);">4</div><div><strong>Document everything</strong> — who, what, when, actions taken.</div></div>
+          <div class="warn"><strong>⚠️</strong> Never restrain a student unless trained and authorized. Always call for backup.</div>
+        </div></div>
+      </div>
+
+      <div class="sc-card" onclick="toggleSc(this)">
+        <div class="sc-header"><div class="sc-icon2" style="background:var(--plum-bg);color:var(--plum);">🫣</div><div><div class="sc-label">Tattling &amp; Constant Interruptions</div><div class="sc-meta">Common in K–3</div></div></div>
+        <div class="sc-body"><div class="sc-inner">
+          <div class="sc-step"><div class="sc-num" style="background:var(--plum-bg);color:var(--plum);">1</div><div><strong>Teach the difference:</strong> "Is someone hurt or unsafe, or can you solve it yourself?"</div></div>
+          <div class="sc-step"><div class="sc-num" style="background:var(--plum-bg);color:var(--plum);">2</div><div><strong>Create a "tell me later" box</strong> with sticky notes.</div></div>
+          <div class="sc-step"><div class="sc-num" style="background:var(--plum-bg);color:var(--plum);">3</div><div><strong>Validate and redirect:</strong> "I hear you. Let's talk at recess."</div></div>
+        </div></div>
+      </div>
+
+      <div class="sc-card" onclick="toggleSc(this)">
+        <div class="sc-header"><div class="sc-icon2" style="background:var(--plum-bg);color:var(--plum);">😶</div><div><div class="sc-label">Withdrawn or Non-Participating</div><div class="sc-meta">All grades</div></div></div>
+        <div class="sc-body"><div class="sc-inner">
+          <div class="sc-step"><div class="sc-num" style="background:var(--plum-bg);color:var(--plum);">1</div><div><strong>Don't force it.</strong> Check in privately: "Everything okay?"</div></div>
+          <div class="sc-step"><div class="sc-num" style="background:var(--plum-bg);color:var(--plum);">2</div><div><strong>Low-pressure options:</strong> partner work, drawing, thumbs up/down.</div></div>
+          <div class="sc-step"><div class="sc-num" style="background:var(--plum-bg);color:var(--plum);">3</div><div><strong>Note it in your report.</strong> Contact the office if the child seems distressed.</div></div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── DISCIPLINE ─── -->
+<div class="module" id="mod-discipline">
+  <div class="module-header">
+    <div class="module-header-inner">
+      <div class="module-icon" style="background:var(--amber-bg);color:var(--amber);">⚖️</div>
+      <div>
+        <div class="module-title">Discipline with Dignity</div>
+        <div class="module-subtitle">Maintaining respect and building relationships — even in moments of misbehavior.</div>
+      </div>
+    </div>
+  </div>
+  <div class="module-body">
+    <div class="m-accordion">
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--amber);"></span>Core Principles<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li><strong>Focus on the behavior, not the character.</strong> "That choice was disruptive" — not "You're a bad kid."</li>
+            <li><strong>Mutual respect is non-negotiable.</strong> No sarcasm, public embarrassment, or yelling.</li>
+            <li><strong>Behavior is communication.</strong> Look for the underlying need — hunger, fatigue, anxiety, control.</li>
+            <li><strong>Discipline is teaching, not punishment.</strong> Help students make better choices.</li>
+            <li><strong>Motivated students rarely need disciplining.</strong> Engaging instruction prevents most issues.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--amber);"></span>Prevention Strategies<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li><strong>Build quick connections.</strong> Learn names. Greet at the door. Make eye contact.</li>
+            <li><strong>Establish a social contract.</strong> "We're going to take care of each other today. What does that look like?"</li>
+            <li><strong>Keep instruction motivating.</strong> Use partner work, games, movement, and choice.</li>
+            <li><strong>Check your biases.</strong> Respond consistently to all students.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--amber);"></span>In-the-Moment Responses<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li><strong>Private over public.</strong> Walk to their desk, crouch down, speak quietly.</li>
+            <li><strong>Logical consequences, not punishments.</strong> Misuse supplies → lose access temporarily.</li>
+            <li><strong>Offer a way back.</strong> "When you're ready to rejoin us, you're welcome."</li>
+            <li><strong>Avoid power struggles.</strong> State the expectation once, walk away, give time.</li>
+            <li><strong>Use "I noticed" language.</strong> "I noticed you're having trouble starting. How can I help?"</li>
+          </ul>
+          <div class="tip"><strong>💡 </strong> Firm, kind, and consistent beats both permissive and authoritarian approaches.</div>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--amber);"></span>Consequences vs. Punishments<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <p>Effective consequences are <strong>Respectful, Related, and Realistic.</strong></p>
+          <p style="margin-top:8px;"><strong>Avoid these traps:</strong></p>
+          <ul>
+            <li>Taking away recess for academic reasons (students need movement).</li>
+            <li>Repetitive writing lines (doesn't teach anything).</li>
+            <li>Threatening consequences you won't follow through on.</li>
+            <li>Group punishment for one student's behavior.</li>
+          </ul>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── EMERGENCY ─── -->
+<div class="module" id="mod-emergency">
+  <div class="module-header">
+    <div class="module-header-inner">
+      <div class="module-icon" style="background:var(--red-bg);color:var(--red);">🚨</div>
+      <div>
+        <div class="module-title">Emergency Protocols</div>
+        <div class="module-subtitle">Know these BEFORE you need them.</div>
+      </div>
+    </div>
+  </div>
+  <div class="module-body">
+    <div class="m-accordion">
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--red);"></span>Fire Drill / Actual Fire<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li>Locate the <strong>evacuation map</strong> BEFORE class begins.</li>
+            <li>Grab the <strong>emergency binder and class roster</strong>.</li>
+            <li>Line up students. <strong>Close the door</strong> (don't lock).</li>
+            <li>Walk to the assembly area. Take attendance. <strong>Report missing students.</strong></li>
+          </ul>
+          <div class="warn"><strong>⚠️ Never</strong> let students retrieve belongings or re-enter until cleared.</div>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--red);"></span>Lockdown<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li><strong>Lock and barricade the door.</strong></li>
+            <li>Move students <strong>away from windows and doors</strong> — interior wall.</li>
+            <li>Lights off. Silence all devices.</li>
+            <li>Keep students <strong>quiet and low</strong>. Reassure calmly.</li>
+            <li><strong>Do not open the door</strong> until official all-clear.</li>
+          </ul>
+          <div class="tip"><strong>💡 </strong> Ask the office before school how to lock your door from inside.</div>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--red);"></span>Severe Weather / Tornado<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li>Move to the <strong>designated interior safe area</strong>.</li>
+            <li>Students <strong>crouch low, protect heads/necks</strong>.</li>
+            <li>Bring roster and emergency binder. Take attendance.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--red);"></span>Medical Emergency<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li><strong>Stay calm.</strong> Call the office or 911 for life-threatening emergencies.</li>
+            <li>Do <strong>not</strong> administer medication unless in the student's health plan.</li>
+            <li>Check the emergency folder for known allergies (EpiPen).</li>
+            <li>Keep other students calm and away. <strong>Document everything.</strong></li>
+          </ul>
+          <div class="warn"><strong>⚠️ </strong> Never diagnose or dismiss symptoms. When in doubt, send to the nurse.</div>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--red);"></span>Mandated Reporting<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <p><strong>You are a mandated reporter.</strong></p>
+          <ul>
+            <li>Signs: unexplained injuries, fearfulness, inappropriate clothing, concerning statements.</li>
+            <li><strong>Do not investigate.</strong> No leading questions.</li>
+            <li>Report to the <strong>counselor, social worker, or principal immediately</strong>.</li>
+            <li>Document using the child's <strong>exact words</strong>.</li>
+          </ul>
+          <div class="warn"><strong>⚠️ Legal obligation:</strong> Failure to report can result in legal consequences. When in doubt, report.</div>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── CLASSROOM ─── -->
+<div class="module" id="mod-classroom">
+  <div class="module-header">
+    <div class="module-header-inner">
+      <div class="module-icon" style="background:var(--blue-bg);color:var(--blue);">🎯</div>
+      <div>
+        <div class="module-title">Classroom Management</div>
+        <div class="module-subtitle">Proactive strategies, filler activities, feedback templates, and your sub kit.</div>
+      </div>
+    </div>
+  </div>
+  <div class="module-body">
+    <div class="m-accordion">
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--blue);"></span>The First 10 Minutes<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li><strong>Greet at the door</strong> — smile and confident posture.</li>
+            <li>Write your name + a <strong>morning activity</strong> on the board.</li>
+            <li>Introduce yourself briefly. Review the schedule. Set 3 expectations.</li>
+          </ul>
+          <div class="tip"><strong>💡 </strong> Write the full schedule on the board. Students feel calmer knowing what's coming.</div>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--blue);"></span>Positive Reinforcement<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li><strong>Table points:</strong> Tally on the board. Winning table = first in line or extra free time.</li>
+            <li><strong>Specific praise:</strong> "I love how you raised your hand, Marcus!"</li>
+            <li><strong>Class-wide challenge:</strong> "20 stars = 5 minutes extra recess."</li>
+            <li><strong>Stickers/stamps</strong> are gold in K–3.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--blue);"></span>Transitions &amp; Downtime<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li>Give a <strong>2-minute warning</strong> before changes.</li>
+            <li><strong>Step-by-step directions:</strong> "First… Second… Third…"</li>
+            <li>Time it as a game: "Can we be ready in 30 seconds?"</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--blue);"></span>When You Run Out of Things to Do<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <p><strong>Always have a plan B.</strong> Quick, no-prep activities:</p>
+          <ul>
+            <li><strong>Read-Aloud</strong> — even 5th graders enjoy a good picture book.</li>
+            <li><strong>Silent Reading (SSR)</strong> — 10–15 minutes from the class library.</li>
+            <li><strong>Journal Writing</strong> — "If you could have any superpower…"</li>
+            <li><strong>Draw &amp; Share</strong> — draw what you learned, share with a partner.</li>
+            <li><strong>Brain Teasers &amp; Riddles</strong> — write one on the board.</li>
+            <li><strong>Four Corners</strong> — opinion-based movement activity.</li>
+            <li><strong>Simon Says / Freeze Dance</strong> — brain break energy burners.</li>
+            <li><strong>Around the World (Math)</strong> — flash card competition.</li>
+            <li><strong>Heads Up, Seven Up</strong> — classic quiet game, every grade.</li>
+            <li><strong>Word Ladders / Boggle</strong> — letter grid word hunt.</li>
+          </ul>
+          <div class="tip"><strong>💡 </strong> Always have at least 30 minutes of backup activities prepared.</div>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--blue);"></span>Leaving Feedback for the Teacher<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <p><strong>A great sub report makes you the sub teachers request by name.</strong></p>
+          <p><strong>Include:</strong></p>
+          <ul>
+            <li><strong>Attendance:</strong> Who was absent, late, or left early.</li>
+            <li><strong>What was completed</strong> and what wasn't (and why).</li>
+            <li><strong>Behavior — positive AND negative:</strong> Name names with specifics.</li>
+            <li><strong>Incidents:</strong> Injuries, nurse visits, office referrals.</li>
+            <li><strong>Questions or concerns</strong> you noticed.</li>
+            <li><strong>Where collected work is.</strong></li>
+          </ul>
+          <div class="tip"><strong>💡 Template:</strong> "Dear [Teacher], Thank you for the plans. Here's our day: [Attendance] [Completed] [Behavior] [Concerns]. Pleasure being with your class! — [Name]"</div>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--blue);"></span>Your Emergency Sub Kit<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li><strong>Read-alouds:</strong> 2–3 picture books.</li>
+            <li><strong>Worksheets:</strong> Coloring, word searches, math facts.</li>
+            <li><strong>Brain break list:</strong> Simon Says, Freeze Dance, etc.</li>
+            <li><strong>10+ journal prompts</strong> ready to go.</li>
+            <li><strong>Supplies:</strong> Dry-erase markers, stickers, sticky notes, timer, whistle.</li>
+          </ul>
+        </div></div>
+      </div>
+
+    </div>
+
+    <h3 style="font-family:var(--font-display);font-weight:700;font-size:1rem;margin:32px 0 16px;">☀️ Morning Arrival Checklist</h3>
+    <div class="m-checklist">
+      <div class="m-check" onclick="this.classList.toggle('done')"><div class="m-box">✓</div><div class="m-lbl">Sign in at the main office and get your badge</div></div>
+      <div class="m-check" onclick="this.classList.toggle('done')"><div class="m-box">✓</div><div class="m-lbl">Pick up keys, roster, and emergency binder</div></div>
+      <div class="m-check" onclick="this.classList.toggle('done')"><div class="m-box">✓</div><div class="m-lbl">Find your classroom and locate the evacuation map</div></div>
+      <div class="m-check" onclick="this.classList.toggle('done')"><div class="m-box">✓</div><div class="m-lbl">Read through the sub plans completely</div></div>
+      <div class="m-check" onclick="this.classList.toggle('done')"><div class="m-box">✓</div><div class="m-lbl">Locate all materials needed for lessons</div></div>
+      <div class="m-check" onclick="this.classList.toggle('done')"><div class="m-box">✓</div><div class="m-lbl">Check the daily schedule (specials, recess, lunch, duties)</div></div>
+      <div class="m-check" onclick="this.classList.toggle('done')"><div class="m-box">✓</div><div class="m-lbl">Review the dismissal plan</div></div>
+      <div class="m-check" onclick="this.classList.toggle('done')"><div class="m-box">✓</div><div class="m-lbl">Write your name and schedule on the board</div></div>
+      <div class="m-check" onclick="this.classList.toggle('done')"><div class="m-box">✓</div><div class="m-lbl">Introduce yourself to a neighboring teacher</div></div>
+      <div class="m-check" onclick="this.classList.toggle('done')"><div class="m-box">✓</div><div class="m-lbl">Prepare a morning bell-ringer activity</div></div>
+      <div class="m-check" onclick="this.classList.toggle('done')"><div class="m-box">✓</div><div class="m-lbl">Know where the restroom and nurse's office are</div></div>
+      <div class="m-check" onclick="this.classList.toggle('done')"><div class="m-box">✓</div><div class="m-lbl">Ask about the teacher's attention-getting signal</div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── BEST PRACTICES ─── -->
+<div class="module" id="mod-bestpractices">
+  <div class="module-header">
+    <div class="module-header-inner">
+      <div class="module-icon" style="background:var(--green-bg);color:var(--green);">🌟</div>
+      <div>
+        <div class="module-title">Best Practices</div>
+        <div class="module-subtitle">Research-backed strategies to maximize learning and make every minute count.</div>
+      </div>
+    </div>
+  </div>
+  <div class="module-body">
+    <div class="m-accordion">
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--green);"></span>Ensure Learning Continuity<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li><strong>Follow plans as closely as possible.</strong> Consistency reassures students.</li>
+            <li><strong>Teach actively.</strong> Walk through problems, ask questions, model thinking.</li>
+            <li><strong>Check for understanding.</strong> Thumbs up/down, whiteboards, turn-and-talks.</li>
+            <li><strong>Adjust pacing.</strong> Extend with enrichment or slow down as needed.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--green);"></span>Maximize Learning Time<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li><strong>Start immediately.</strong> Bell-ringer on the board when students enter.</li>
+            <li><strong>Minimize transitions.</strong> Clear directions, timers, gamify it.</li>
+            <li><strong>Vary instruction every 10–15 min.</strong> Switch listening, writing, talking, moving.</li>
+            <li><strong>Use "sponge activities"</strong> — small tasks that soak up spare minutes.</li>
+            <li><strong>Walk the room continuously.</strong> Proximity = on-task.</li>
+            <li><strong>Keep early finishers busy</strong> with enrichment activities.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--green);"></span>Build Rapport Quickly<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li><strong>Learn names fast.</strong> Seating chart, name tags, introductions.</li>
+            <li><strong>Show genuine interest.</strong> "What are you working on in science?"</li>
+            <li><strong>Be warm but firm.</strong> Kind + boundaries = respect.</li>
+            <li><strong>Use humor.</strong> A little silliness goes a long way in elementary.</li>
+            <li><strong>Thank students publicly.</strong> "Thanks for being patient with me!"</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--green);"></span>Honor Student Accommodations<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li><strong>Check sub folder for IEP/504 notes.</strong></li>
+            <li><strong>Don't "out" students.</strong> Deliver support privately and naturally.</li>
+            <li><strong>Watch for ELL students.</strong> Speak clearly, use visuals, pair with buddies.</li>
+            <li><strong>Be patient with processing time.</strong> Wait and encourage.</li>
+          </ul>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--green);"></span>Professional Growth<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li><strong>Reflect after each assignment.</strong> Keep a sub journal.</li>
+            <li><strong>Build relationships with schools.</strong> Familiarity makes you more effective.</li>
+            <li><strong>Read and grow.</strong> See the recommended reading on the Welcome page.</li>
+            <li><strong>Ask for feedback</strong> from teachers you build rapport with.</li>
+          </ul>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── CALLBACKS ─── -->
+<div class="module" id="mod-callbacks">
+  <div class="module-header">
+    <div class="module-header-inner">
+      <div class="module-icon" style="background:var(--rose-bg);color:var(--rose);">📢</div>
+      <div>
+        <div class="module-title">Positive Callbacks</div>
+        <div class="module-subtitle">Fun call-and-response phrases that get the room quiet in seconds.</div>
+      </div>
+    </div>
+  </div>
+  <div class="module-body">
+
+    <div class="m-accordion" style="margin-bottom:24px;">
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--rose);"></span>How to Use Callbacks Effectively<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <ul>
+            <li><strong>Ask the class first</strong> if the teacher has a callback they already use.</li>
+            <li><strong>Introduce 1–2</strong> and practice 2–3 times before using for real.</li>
+            <li><strong>Say your part slowly and loudly,</strong> then pause after students respond.</li>
+            <li><strong>Vary tone and speed</strong> — whisper it, say it fast, use a silly voice.</li>
+            <li><strong>Don't rush.</strong> The pause after the response resets the room.</li>
+          </ul>
+          <div class="tip"><strong>💡 </strong> Let students vote on the callback for the day — ownership = enthusiasm.</div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="cb-grid">
+      <div class="cb-card"><div class="cb-t">Teacher: "Class, class!"</div><div class="cb-s">Students: "Yes, yes!"</div><div class="cb-n">Vary tone — students must match. Classic K–5.</div></div>
+      <div class="cb-card"><div class="cb-t">Teacher: "Hocus pocus!"</div><div class="cb-s">Students: "Everybody focus!"</div><div class="cb-n">Fun rhyme. Instant recall.</div></div>
+      <div class="cb-card"><div class="cb-t">Teacher: "Macaroni and cheese!"</div><div class="cb-s">Students: "Everybody freeze!"</div><div class="cb-n">Perfect for freeze moments.</div></div>
+      <div class="cb-card"><div class="cb-t">Teacher: "Flat tire!"</div><div class="cb-s">Students: "Shhhhh!" (deflate onto desk)</div><div class="cb-n">Hissing + slumping = calm energy fast.</div></div>
+      <div class="cb-card"><div class="cb-t">Teacher: "1, 2, 3 — eyes on me!"</div><div class="cb-s">Students: "1, 2 — eyes on you!"</div><div class="cb-n">Timeless. Works everywhere.</div></div>
+      <div class="cb-card"><div class="cb-t">Teacher: "Peanut butter!"</div><div class="cb-s">Students: "Jelly time!"</div><div class="cb-n">High energy, perfect for K–2.</div></div>
+      <div class="cb-card"><div class="cb-t">Teacher: "Holy moly!"</div><div class="cb-s">Students: "Guacamole!"</div><div class="cb-n">Silly and memorable.</div></div>
+      <div class="cb-card"><div class="cb-t">Teacher: "Ready to rock?"</div><div class="cb-s">Students: "Ready to roll!"</div><div class="cb-n">Great for transitions.</div></div>
+      <div class="cb-card"><div class="cb-t">Teacher: "Shark bait!"</div><div class="cb-s">Students: "Ooh ha ha!"</div><div class="cb-n">Finding Nemo. Grades 1–4 love it.</div></div>
+      <div class="cb-card"><div class="cb-t">Teacher: "Are you ready, kids?"</div><div class="cb-s">Students: "Aye, aye, captain!"</div><div class="cb-n">SpongeBob fans go wild.</div></div>
+      <div class="cb-card"><div class="cb-t">Teacher: "Chicka chicka!"</div><div class="cb-s">Students: "Boom boom!"</div><div class="cb-n">From the beloved picture book. K–2.</div></div>
+      <div class="cb-card"><div class="cb-t">Teacher: Clap a rhythm</div><div class="cb-s">Students: Echo the same pattern</div><div class="cb-n">No words needed. Change it each time.</div></div>
+      <div class="cb-card"><div class="cb-t">Teacher: "5… 4… 3… 2… 1…"</div><div class="cb-s">Students: (Silent, eyes forward)</div><div class="cb-n">Countdown. Firm and effective.</div></div>
+      <div class="cb-card"><div class="cb-t">Teacher: Raise hand silently</div><div class="cb-s">Students: See → raise theirs → stop talking</div><div class="cb-n">Quiet ripple. Great when you've lost your voice.</div></div>
+      <div class="cb-card"><div class="cb-t">Teacher: "All set!"</div><div class="cb-s">Students: "You bet!"</div><div class="cb-n">Quick and snappy wrap-up.</div></div>
+      <div class="cb-card"><div class="cb-t">Teacher: "Hands on top!"</div><div class="cb-s">Students: "That means stop!" (hands on head)</div><div class="cb-n">Physical + verbal = full body engagement.</div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── SOURCES ─── -->
+<div class="module" id="mod-sources">
+  <div class="module-header">
+    <div class="module-header-inner">
+      <div class="module-icon" style="background:var(--bg);color:var(--ink-soft);">📚</div>
+      <div>
+        <div class="module-title">Sources &amp; Citations</div>
+        <div class="module-subtitle">The books, research, and educational resources that informed this guide.</div>
+      </div>
+    </div>
+  </div>
+  <div class="module-body">
+
+    <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.05rem;margin-bottom:16px;">📖 Primary Book Sources</h3>
+    <div class="m-accordion" style="margin-bottom:32px;">
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--accent);"></span>Welcome to Substitute Teaching!<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <p><strong>Authors:</strong> Douglas Fisher, Nancy Frey, Taryl Hansen &amp; Kierstan Barbee</p>
+          <p><strong>Publisher:</strong> Corwin Press</p>
+          <p><strong>Used for:</strong> Policies &amp; Procedures, Best Practices, Classroom Management, and How to Read Lesson Plans modules. This comprehensive, illustrated guide covers everything from preparing before the bell rings to leading engaging lessons and managing the final moments of class, with a focus on ensuring learning continuity.</p>
+          <p><strong>Link:</strong> <a href="https://www.corwin.com/books/welcome-to-substitute-teaching-299136" target="_blank" style="color:var(--accent);">corwin.com/books/welcome-to-substitute-teaching</a></p>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--accent);"></span>The Substitute Teaching Survival Guide, Grades K–5<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <p><strong>Author:</strong> John Dellinger</p>
+          <p><strong>Publisher:</strong> Jossey-Bass (2006)</p>
+          <p><strong>ISBN:</strong> 978-0-7879-7410-7</p>
+          <p><strong>Used for:</strong> Emergency Sub Kit, Filler Activities, Classroom Management, and Behavior Management modules. The book provides 144 ready-to-use emergency lesson plans organized by grade level (K–5) with 24 learning exercises per grade, plus practical tips on maintaining classroom order and planning productive days.</p>
+          <p><strong>Link:</strong> <a href="https://www.amazon.com/Substitute-Teaching-Survival-Guide-Grades/dp/0787974102" target="_blank" style="color:var(--accent);">Amazon — Substitute Teaching Survival Guide K–5</a></p>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--accent);"></span>Discipline with Dignity (4th Edition)<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <p><strong>Authors:</strong> Richard L. Curwin, Allen N. Mendler &amp; Brian D. Mendler</p>
+          <p><strong>Publisher:</strong> ASCD (2018)</p>
+          <p><strong>ISBN:</strong> 978-1-4166-2581-0</p>
+          <p><strong>Used for:</strong> The entire Discipline with Dignity module and portions of the Behavior Management module. This book provides a proven framework for classroom management emphasizing mutual respect, self-control, logical consequences, and building strong relationships. It covers the difference between formal and informal discipline systems, addressing root causes of behavior, and reducing power struggles.</p>
+          <p><strong>Link:</strong> <a href="https://www.ascd.org/books/discipline-with-dignity-how-to-build-responsibility-relationships-and-respect-in-your-classroom-4th-edition" target="_blank" style="color:var(--accent);">ASCD — Discipline with Dignity</a></p>
+        </div></div>
+      </div>
+
+    </div>
+
+    <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.05rem;margin-bottom:16px;">🌐 Web &amp; Research Sources</h3>
+    <div class="m-accordion" style="margin-bottom:32px;">
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--teal);"></span>Responsive Classroom — Five Discipline Strategies That Preserve Dignity<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <p><strong>Source:</strong> Responsive Classroom (responsiveclassroom.org)</p>
+          <p><strong>Published:</strong> September 2024</p>
+          <p><strong>Used for:</strong> Discipline with Dignity and Behavior Management modules — specifically the strategies around empathy-based discipline, logical consequences (respectful, related, realistic), authoritative leadership style, and checking unconscious biases.</p>
+          <p><strong>Link:</strong> <a href="https://www.responsiveclassroom.org/five-discipline-strategies-that-preserve-dignity/" target="_blank" style="color:var(--accent);">responsiveclassroom.org — Five Discipline Strategies</a></p>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--teal);"></span>ERIC — Discipline with Dignity for Challenging Youth (ED469224)<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <p><strong>Source:</strong> ERIC (Institute of Education Sciences)</p>
+          <p><strong>Authors:</strong> Allen N. Mendler &amp; Richard L. Curwin (1999)</p>
+          <p><strong>Used for:</strong> Discipline with Dignity module — the five core principles: educators are responsible for all students, difficult behavior is an opportunity to educate, motivated students need less disciplining, discipline is a form of instruction, and educators need multiple strategies and heart.</p>
+          <p><strong>Link:</strong> <a href="https://eric.ed.gov/?id=ED469224" target="_blank" style="color:var(--accent);">eric.ed.gov — ED469224</a></p>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--rose);"></span>Teach Starter — 32 Call and Response Ideas for the Classroom<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <p><strong>Source:</strong> Teach Starter (teachstarter.com)</p>
+          <p><strong>Used for:</strong> Positive Callbacks module — call-and-response examples, implementation strategies, and the explanation of callbacks as a classroom management technique for elementary students.</p>
+          <p><strong>Link:</strong> <a href="https://www.teachstarter.com/us/blog/call-and-response-classroom-ideas/" target="_blank" style="color:var(--accent);">teachstarter.com — Call and Response Ideas</a></p>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--rose);"></span>Teach to Love Learning — 51 Engaging Classroom Callbacks<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <p><strong>Source:</strong> Teach to Love Learning (teachtolovelearning.com)</p>
+          <p><strong>Used for:</strong> Positive Callbacks module — additional callback examples, the strategy of introducing 1–2 callbacks at first and gradually adding more, and using visual posters as reminders.</p>
+          <p><strong>Link:</strong> <a href="https://teachtolovelearning.com/51-fun-classroom-call-backs/" target="_blank" style="color:var(--accent);">teachtolovelearning.com — 51 Classroom Callbacks</a></p>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--rose);"></span>Bloomz — Classroom Call Backs: Examples and How They Work<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <p><strong>Source:</strong> Bloomz (bloomz.com)</p>
+          <p><strong>Used for:</strong> Positive Callbacks module — best practices on pacing callbacks (saying them slowly, pausing after students respond), introducing callbacks at the start of the year, and the "flat tire" callback example.</p>
+          <p><strong>Link:</strong> <a href="https://www.bloomz.com/blog/classroom-call-backs-examples-and-how-they-work" target="_blank" style="color:var(--accent);">bloomz.com — Classroom Call Backs</a></p>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--rose);"></span>Proud to be Primary — Using Call Backs &amp; Attention Getters<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <p><strong>Source:</strong> Proud to be Primary (proudtobeprimary.com)</p>
+          <p><strong>Published:</strong> December 2024</p>
+          <p><strong>Used for:</strong> Positive Callbacks module — types of attention getters (claps, visuals, signals, sounds), and specific callback examples including "Chicka Chicka / Boom Boom" and "Macaroni and Cheese / Everybody Freeze."</p>
+          <p><strong>Link:</strong> <a href="https://proudtobeprimary.com/attention-getters/" target="_blank" style="color:var(--accent);">proudtobeprimary.com — Attention Getters</a></p>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--rose);"></span>Life Between Summers — Call and Response Ideas for Elementary<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <p><strong>Source:</strong> Life Between Summers (lifebetweensummers.com)</p>
+          <p><strong>Published:</strong> September 2023</p>
+          <p><strong>Used for:</strong> Positive Callbacks module — seasonal callback ideas and the approach of introducing new callbacks monthly to keep student engagement fresh.</p>
+          <p><strong>Link:</strong> <a href="https://lifebetweensummers.com/call-and-response-ideas-elementary-school/" target="_blank" style="color:var(--accent);">lifebetweensummers.com — Call and Response Ideas</a></p>
+        </div></div>
+      </div>
+
+      <div class="m-acc-item">
+        <button class="m-acc-trigger" onclick="toggleAcc(this)"><span class="dot" style="background:var(--rose);"></span>Elementary Assessments — 51 Engaging Classroom Callbacks<span class="chev">▼</span></button>
+        <div class="m-acc-body"><div class="m-acc-content">
+          <p><strong>Source:</strong> Elementary Assessments (elementaryassessments.com)</p>
+          <p><strong>Published:</strong> August 2023</p>
+          <p><strong>Used for:</strong> Positive Callbacks module — additional callback phrases and variations, including gesture-based and song-based callbacks.</p>
+          <p><strong>Link:</strong> <a href="https://elementaryassessments.com/classroom-callbacks/" target="_blank" style="color:var(--accent);">elementaryassessments.com — Classroom Callbacks</a></p>
+        </div></div>
+      </div>
+
+    </div>
+
+    <h3 style="font-family:var(--font-display);font-weight:700;font-size:1.05rem;margin-bottom:16px;">📝 General Knowledge</h3>
+    <p style="font-size:.9rem;color:var(--ink-soft);line-height:1.8;max-width:720px;">
+      Content in the <strong>Policies &amp; Procedures</strong>, <strong>Emergency Protocols</strong>, <strong>How to Read Lesson Plans</strong>, <strong>Classroom Management</strong>, and <strong>Best Practices</strong> modules also draws on widely established K–5 substitute teaching practices consistent across the referenced books and standard school district training materials. Specific school and district policies always take precedence over the general guidance provided in this guide.
+    </p>
+
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+function showModule(id, navEl) {
+  // Hide all modules
+  document.querySelectorAll('.module').forEach(m => { m.classList.remove('active'); });
+  // Show target
+  const target = document.getElementById('mod-' + id);
+  if (target) target.classList.add('active');
+  // Update nav
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (navEl) navEl.classList.add('active');
+  // Close sidebar on mobile
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+  // Scroll to top of main
+  document.querySelector('.main').scrollTo(0, 0);
+  window.scrollTo(0, 0);
+}
+
+function toggleAcc(btn) {
+  const item = btn.parentElement;
+  const wasOpen = item.classList.contains('open');
+  item.parentElement.querySelectorAll('.m-acc-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+function toggleSc(card) {
+  const wasOpen = card.classList.contains('open');
+  card.parentElement.querySelectorAll('.sc-card').forEach(c => c.classList.remove('open'));
+  if (!wasOpen) card.classList.add('open');
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+
+function searchGuide(q) {
+  q = q.toLowerCase().trim();
+  if (!q) return;
+  // Search all modules for matching content
+  let found = false;
+  document.querySelectorAll('.module').forEach(mod => {
+    if (mod.textContent.toLowerCase().includes(q)) {
+      if (!found) {
+        const id = mod.id.replace('mod-', '');
+        const navItems = document.querySelectorAll('.nav-item');
+        const navMap = ['welcome','policies','lessonplans','behavior','discipline','emergency','classroom','bestpractices','callbacks','sources'];
+        const idx = navMap.indexOf(id);
+        if (idx >= 0) showModule(id, navItems[idx]);
+        found = true;
+      }
+    }
+  });
+}
+</script>
+</body>
+</html>
